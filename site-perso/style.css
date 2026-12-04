@@ -1,0 +1,186 @@
+body{
+    margin: 0;
+    background-color: aliceblue;
+}
+
+:root{
+    font-family:Arial, Helvetica, sans-serif
+}
+.verbose, p, h1, h2, h3, h4, h5, h6, ul{
+    max-width: 75ch;
+}
+
+h1, h2, h3, h4, h5, h6, li>p{
+    text-wrap: balance;
+    min-width: 30ch;
+}
+
+.tag{
+    padding: 0 0.3em;
+    margin-left: 0.3em;
+    border:1px solid black;
+    border-radius:2px;
+    font-size: 0.9em;
+}
+
+
+
+section,nav,article{
+    border-bottom:2px solid black;
+    padding: 0 max(1rem, calc((100% - 75ch)/2));
+}
+.toolbar{
+    border: solid;
+}
+html{
+    scroll-behavior: smooth
+}
+del{
+    background-color: rgba(255,0,0,0.3);
+}
+ins{
+    background-color: rgba(0,255,0,0.3);
+}
+code{
+    color: purple;
+    background-color: aliceblue;
+}
+
+.menubar{
+    background-color: white;
+    position: sticky;
+    top: 0;
+    min-height: 2rem;
+}
+.menubar>li{
+    display: inline-block;
+    margin:0 1rem;
+
+} 
+
+aside{
+display:flex;
+justify-content:center;
+align-items:center;
+top: 0;
+margin-top: 30vh;
+margin-bottom:30vh;
+height:50vh;
+position: fixed;
+background-color: blueviolet;
+width: 20ch;
+}
+
+aside>span{
+writing-mode: vertical-rl;
+text-align: right;
+}
+
+#n3{
+display: flex;
+justify-content: center;
+gap: 0.5rem;
+flex-wrap: nowrap;
+overflow: scroll;
+}
+
+#n3>*{
+display: inline-block;
+}
+
+.vignette{
+    height:10rem;
+    min-width: 3rem;
+    max-width: 20%;
+    transition: min-width 0.1s ease-out ;
+}
+
+.vignette:hover{
+    min-width: 15rem;
+    border-radius: 1em;
+}
+
+.vignette>img{
+    height: 100%;
+    width: 100%;
+    display: block;
+}
+
+ul>details{
+    line-height: 1.4em;
+}
+li::marker{
+    visibility: hidden;
+}
+
+.tag-list{
+    margin: 0;
+    display: inline;
+    float: right;
+    text-align: end;
+}
+
+#project-list{
+    padding-left: 0;
+    margin-left: 0;
+}
+
+details{margin-top:0.5rem}
+
+p{
+    padding: 0 0.5rem;
+}
+
+details[open]{
+    padding: 0.5rem 0 0 0;
+    margin: -2px 0 0 0;
+    border: 1.5px solid black;
+    box-sizing: content-box;
+    margin-top:0.5rem
+}
+
+details>p{
+    margin: 0;
+
+}
+details>summary:hover{
+    font-weight: bolder;
+    transition: font-weight 0.1s ease-in-out;
+}
+
+details[open]>summary{
+    font-weight: bolder;
+    padding-bottom: 0.5rem;
+}
+
+summary{
+    padding: 0 0.5rem;
+
+    display: flex;
+    justify-content: space-between;
+    cursor:pointer;
+
+}
+
+summary~p{
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-top: 2px dashed black;
+}
+
+.project>*{
+    margin: 0;
+}
+
+section>h2{
+    position: sticky;
+    top: 0;
+}
+
+#background{
+    position:absolute;
+    top:0;
+    z-index: -1000;
+    width: 100vw;
+    height: 100vh;
+}

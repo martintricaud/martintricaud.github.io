@@ -2,6 +2,7 @@
   "name": "martintricaud.github.io",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@11.1.1",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",

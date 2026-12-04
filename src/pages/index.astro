@@ -3,15 +3,14 @@ import { getCollection, getEntry, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import '../styles/style.css';
 
-type Ordered = { data: { order: number } };
-type Titled = { title: string; year?: number };
+type Entry = CollectionEntry<'sections' | 'projects'>;
 
-const byOrder = (_a: Ordered, _b: Ordered) => _a.data.order - _b.data.order;
+const byOrder = (_a: Entry, _b: Entry) => _a.data.order - _b.data.order;
 
-const titleWithYear = (_data: Titled) =>
+const titleWithYear = (_data: CollectionEntry<'projects'>['data']) =>
   _data.year === undefined ? _data.title : `${_data.title} (${_data.year})`;
 
-const withContent = async <E extends CollectionEntry<'sections' | 'projects'>>(_entry: E) => ({
+const withContent = async <E extends Entry>(_entry: E) => ({
   entry: _entry,
   Content: (await render(_entry)).Content,
 });
@@ -26,6 +25,7 @@ const projects = await Promise.all((await getCollection('projects')).toSorted(by
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
 </head>
 <body>
     <!-- <canvas id="background">

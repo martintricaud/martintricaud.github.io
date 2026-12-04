@@ -1,0 +1,176 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import '../styles/style.css';
+
+type Ordered = { data: { order: number } };
+type Titled = { title: string; year?: number };
+
+const byOrder = (_a: Ordered, _b: Ordered) => _a.data.order - _b.data.order;
+
+const titleWithYear = (_data: Titled) =>
+  _data.year === undefined ? _data.title : `${_data.title} (${_data.year})`;
+
+const withContent = async <E extends CollectionEntry<'sections' | 'projects'>>(_entry: E) => ({
+  entry: _entry,
+  Content: (await render(_entry)).Content,
+});
+
+const home = await getEntry('home', 'home');
+if (home === undefined) throw new Error('src/content/home.md was not found.');
+const { Content: Bio } = await render(home);
+
+const sections = await Promise.all((await getCollection('sections')).toSorted(byOrder).map(withContent));
+const projects = await Promise.all((await getCollection('projects')).toSorted(byOrder).map(withContent));
+---
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <!-- <canvas id="background">
+
+    </canvas> -->
+    <div class="menubar toolbar">
+        {home.data.menu.map((_item) => <li><a href={_item.href}>{_item.label}</a></li>)}
+    </div>
+
+    <nav>
+        <Bio />
+    </nav>
+
+    {sections.map(({ entry: _section, Content }) => (
+        <section id={_section.id}>
+            <h2>{_section.data.title}</h2>
+            <Content />
+        </section>
+    ))}
+    <section>
+        <h2>{home.data.projectsTitle}</h2>
+        <ul id="project-list">
+            {projects.map(({ entry: _project, Content }) => (
+                <details>
+                    <summary>
+                        {titleWithYear(_project.data)}
+                        <ul class="tag-list">
+                            {_project.data.tags.map((_tag) => <span class="tag">{_tag}</span>)}
+                        </ul>
+                    </summary>
+                    <Content />
+                </details>
+            ))}
+        </ul>
+    </section>
+
+    <script is:inline>
+        var c = document.getElementById("background");
+        var ctx = c.getContext("2d");
+
+        // Create gradient
+        var grd = ctx.createRadialGradient(75, 50, 5, 90, 60, 100);
+        grd.addColorStop(0, "red");
+        grd.addColorStop(1, "white");
+
+        // Fill with gradient
+        ctx.fillStyle = grd;
+        ctx.fillRect(10, 10, 150, 80);
+    </script>
+
+    <!-- <section id=n2>
+                <ul>
+                    <li>
+                        <p>
+                            Ce <strong>texte</strong> contient <em>différents</em> éléments <mark>sémantiques</mark>. 
+                            Vous pouvez cliquer sur ce <a href="https://fr.wikipedia.org/">lien</a> pour en savoir plus.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            La citation suivante est tirée de <cite>Les Misérables</cite> de Victor Hugo : 
+                            <q>La vie, c’est une fleur. L’amour, c’est le miel.</q>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Le mot <abbr title="HyperText Markup Language">HTML</abbr> est un langage utilisé pour structurer le contenu d'une page web.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            La formule mathématique <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = 1 représente une ellipse. 
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            L'événement s'est produit le <time datetime="2024-12-02">2 décembre 2024</time>.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Voici un texte qui était faux mais a été corrigé : <del>Paris est la capitale de l'Allemagne.</del> 
+                            Maintenant, c’est correct : <ins>Paris est la capitale de la France.</ins>
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Ce livre est <s>indisponible</s> disponible pour l’achat dans notre boutique.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            L'eau est représentée par la formule chimique H<sub>2</sub>O.
+                        </p>
+                    </li>
+                    <li>
+                        <p>
+                            Le mot <code>main()</code> est souvent utilisé pour définir la fonction principale dans des langages comme C.
+                        </p>
+                    </li>
+                </ul>
+
+            </section>
+        </section> -->
+    <!-- <section id="n3">
+            <div class="vignette">
+                <img src="https://picsum.photos/200/300" alt="">
+            </div>
+            <div class="vignette">
+                <img src="https://picsum.photos/200/500" alt="">
+           </div>
+           <div class="vignette">
+            <img src="https://picsum.photos/200/400" alt="">
+        </div>
+        <div class="vignette">
+            <img src="https://picsum.photos/200/333" alt="">
+        </div>
+        <div class="vignette">
+            <img src="https://picsum.photos/200/650" alt="">
+        </div>
+        <div class="vignette">
+            <img src="https://picsum.photos/200/221" alt="">
+        </div>
+        <div class="vignette">
+            <img src="https://picsum.photos/300/650" alt="">
+        </div>
+        <div class="vignette">
+            <img src="https://picsum.photos/300/400" alt="">
+        </div>
+        </section> -->
+
+    <!-- <aside>
+            <span>I will always be there for you</span>
+            <div>
+                <li>
+                    
+                </li>
+                <li>
+
+                </li>
+                <li>
+                    
+                </li>
+            </div>
+        </aside> -->
+
+</body>
+</html>

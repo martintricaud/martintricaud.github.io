@@ -1,7 +1,6 @@
 ---
-title: "Reframing Creative Behaviour as an Epistemic Process"
-year: 2023
-tags: [article]
-order: 20
+title: "Reframing creative behaviour as an epistemic process"
+status: "released"
+link: "https://dl.acm.org/doi/abs/10.1145/3638380.3638395"
 ---
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam molestias corrupti iste qui atque animi? Nobis corrupti quis libero, reprehenderit repellat deleniti repellendus ex dolorem, magni ducimus dolores vero doloremque!
+"Reframing creative behaviour as an epistemic process" is an ethnographic study that investigates the relationship that computational artists and designers have with their medium of creation. The main thesis is that an environment is perceived as a medium if users can both discover the possibilities of actions it affords and endow it with new ones.

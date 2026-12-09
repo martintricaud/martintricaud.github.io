@@ -1,5 +1,4 @@
 ---
 title: "Personnages Joueurs"
-tags: [Photographie]
-order: 150
+status: "draft"
 ---

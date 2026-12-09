@@ -1,8 +1,6 @@
 ---
 title: "Archie"
-year: 2022
-tags: [article, demo]
-order: 30
+status: "draft"
 ---
 Archie est une technique de déplacement à gain variable inspirée par le levier d'Archimède, qui répond à une problématique bien connue de l'expérience utilisateur dans les interfaces graphiques:
 Il est souvent ni possible, ni même souhaitable d'afficher à l'écran l'intégralité du contenu visuel pertinent pour l'activité en cours.

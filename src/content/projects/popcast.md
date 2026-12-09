@@ -1,7 +1,6 @@
 ---
 title: "Popcast"
-tags: [article, demo]
-order: 10
+status: "draft"
 ---
 PopCast est une technique d'interaction destinée à faciliter les actions exploratoires dans les environnements de programmation visuelle.
 Le nom est une contraction de <span>pop-up</span> et <span>type-cast</span> en référence à deux des mécanismes clefs de cette technique:

@@ -1,5 +1,20 @@
+/* Colours: dark grey on white, or light grey on dark grey when the system is in dark mode.
+   The first pair is the fallback for browsers without light-dark(). */
 :root{
-    font-family:Arial, Helvetica, sans-serif
+    font-family:Arial, Helvetica, sans-serif;
+    color-scheme: light dark;
+    color: #222;
+    background-color: #fff;
+    color: light-dark(#222, #ddd);
+    background-color: light-dark(#fff, #151515);
+}
+
+/* The text column is centred and at most 65ch wide, padding included: about 70 to 75 characters per line. */
+body{
+    max-width: 65ch;
+    margin-inline: auto;
+    padding: 1rem;
+    line-height: 1.5;
 }
 
 ul>details{
@@ -58,4 +73,12 @@ details>:not(summary){
 /* The icons are black images, so their colour cannot be set directly. This filter turns black into blue (#0000ff). */
 .listen a:hover img, .listen a:focus-visible img {
     filter: invert(10%) sepia(54%) saturate(7545%) hue-rotate(246deg) brightness(126%) contrast(168%);
+}
+
+/* In dark mode the icons become light grey (#ddd), and light blue (#66aaff) under the pointer. */
+@media (prefers-color-scheme: dark) {
+    .listen img { filter: invert(87%); }
+    .listen a:hover img, .listen a:focus-visible img {
+        filter: invert(47%) sepia(77%) saturate(2434%) hue-rotate(209deg) brightness(119%) contrast(158%);
+    }
 }

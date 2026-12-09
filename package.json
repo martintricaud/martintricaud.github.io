@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
     "astro": "^7.4.14",
+    "modern-normalize": "^3.0.1",
     "remeda": "^2.62.4"
   },
   "devDependencies": {

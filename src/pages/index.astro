@@ -2,6 +2,7 @@
 import { getCollection, getEntry, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { sortBy } from "remeda";
+import "modern-normalize/modern-normalize.css";
 import "../styles/style.css";
 
 type Project = CollectionEntry<"projects">;
@@ -46,6 +47,7 @@ const projects = await Promise.all(
 <html>
     <head>
         <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <!-- Opt-out from AI training. "noai" is read by some crawlers only.
              tdm-reservation is the W3C TDMRep signal for the text-and-data-mining
              opt-out of EU Directive 2019/790, article 4. -->

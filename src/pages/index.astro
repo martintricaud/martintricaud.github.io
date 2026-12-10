@@ -60,7 +60,18 @@ const projects = await Promise.all(
     </canvas> -->
         <nav>
             <Bio />
+            <!-- The address is stored in two pieces; the script below joins them in the browser. -->
+            <p>Get in touch: <a id="contact" data-user="contact" data-domain="martintricaud.com">contact at martintricaud dot com</a></p>
         </nav>
+        <script>
+            // Turns the contact line into a mailto link, so the page source contains no email address.
+            const contact = document.getElementById("contact");
+            if (contact instanceof HTMLAnchorElement) {
+                const address = `${contact.dataset.user}@${contact.dataset.domain}`;
+                contact.href = `mailto:${address}`;
+                contact.textContent = address;
+            }
+        </script>
 
         <hr />
 

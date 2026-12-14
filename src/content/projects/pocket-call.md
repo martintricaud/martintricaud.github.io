@@ -5,11 +5,9 @@ date-started: "2023-04-01"
 end-date: "2026-01-07"
 release-dates: ["2025-09-19"]
 ---
-Pocket Call is a french pop band which we began in 2023.
-I was the keyboard player until 2026
-We wrote a dozen songs, 5 of which made their way onto our debut EP, released in 2025.
-I also had the chance of fulfilling a long dream of mine, 
-based on sketches by fellow bandmates Clémence and Elina.
+I was the keyboard player of Pocket Call, a French pop band, from its beginning in 2023 until 2026.
+Together we wrote about a dozen songs, and released five of them on the band's debut EP in 2025.
+I also made visuals for the band, including the covers of the EP and its single, based on sketches by my bandmates Clémence and Elina.
 
 <nav class="listen">
   <a href="https://open.spotify.com/artist/4irtKFA1hipv6OxBI3Xphc"><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/spotify.svg" alt="Spotify"></a>

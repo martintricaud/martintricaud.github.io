@@ -1,0 +1,168 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { mediaRoot } from "../content.config";
+
+type Media = CollectionEntry<"projects">["data"]["media"];
+
+interface Props {
+    // Prefix of the element ids. It must be unique on the page.
+    id: string;
+    media: Media;
+}
+
+const { id, media } = Astro.props;
+
+// Widths in pixels of the enlarged image. The browser picks the smallest one that is sharp on the screen.
+const largeWidths = [800, 1600, 2400];
+
+const isVideo = (_url: string) => /\.(mov|mp4|m4v|webm)$/i.test(_url);
+
+// Cloudflare resizes a file when its address follows one of these two paths.
+// format=auto sends AVIF or WebP to the browsers that support it.
+function imageUrl(_url: string, _options: string) {
+    return `${mediaRoot}cdn-cgi/image/format=auto,${_options}/${_url}`;
+}
+function videoUrl(_url: string, _options: string) {
+    return `${mediaRoot}cdn-cgi/media/${_options}/${_url}`;
+}
+
+// Square thumbnail, cropped at the centre. The thumbnail of a video is its first frame.
+function thumbnailUrl(_url: string, _size: number) {
+    const crop = `width=${_size},height=${_size},fit=cover`;
+    return isVideo(_url) ? videoUrl(_url, `mode=frame,time=0s,${crop}`) : imageUrl(_url, crop);
+}
+function thumbnailSet(_url: string) {
+    return `${thumbnailUrl(_url, 180)} 1x, ${thumbnailUrl(_url, 360)} 2x, ${thumbnailUrl(_url, 540)} 3x`;
+}
+function largeUrl(_url: string, _width: number) {
+    return imageUrl(_url, `width=${_width},fit=scale-down`);
+}
+function largeSet(_url: string) {
+    return largeWidths.map((_width) => `${largeUrl(_url, _width)} ${_width}w`).join(", ");
+}
+---
+
+<ul class="gallery">
+    {media.map(({ url: _url, description: _description }, _index) => (
+        <li>
+            <button type="button" popovertarget={`${id}-media-${_index}`} class:list={{ video: isVideo(_url) }}>
+                <img
+                    src={thumbnailUrl(_url, 360)}
+                    srcset={thumbnailSet(_url)}
+                    alt={_description}
+                    width="180"
+                    height="180"
+                    loading="lazy"
+                />
+            </button>
+            <dialog id={`${id}-media-${_index}`} popover aria-label={_description}>
+                <figure>
+                    {isVideo(_url) ? (
+                        <video
+                            src={videoUrl(_url, "mode=video,width=1280,fit=scale-down")}
+                            controls
+                            playsinline
+                            preload="none"
+                            data-poster={videoUrl(_url, "mode=frame,time=0s,width=1280,fit=scale-down")}
+                        />
+                    ) : (
+                        <img src={largeUrl(_url, 1600)} srcset={largeSet(_url)} sizes="90vw" alt="" loading="lazy" />
+                    )}
+                    <figcaption>{_description}</figcaption>
+                </figure>
+                <button type="button" popovertarget={`${id}-media-${_index}`} popovertargetaction="hide">Close</button>
+            </dialog>
+        </li>
+    ))}
+</ul>
+
+<script>
+    // On opening, the still frame of the video is loaded: with a plain `poster` attribute,
+    // the browser would load it with the page. On closing, the video stops, sound included.
+    function updateVideo(_event: ToggleEvent) {
+        if (!(_event.currentTarget instanceof HTMLElement)) return;
+        const video = _event.currentTarget.querySelector("video");
+        if (video === null) return;
+        if (_event.newState === "open") video.poster = video.dataset.poster ?? "";
+        else video.pause();
+    }
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>(".gallery dialog")) {
+        dialog.addEventListener("toggle", updateVideo);
+    }
+</script>
+
+<style>
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+        gap: 0.5rem;
+        padding: 0;
+        margin-block: 0.5rem 1rem;
+        list-style: none;
+    }
+
+    li > button {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+    }
+
+    li > button img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    li > button:hover img {
+        opacity: 0.8;
+    }
+
+    /* Play symbol that tells videos from pictures. */
+    .video::after {
+        content: "▶" / "";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 2rem;
+        text-shadow: 0 0 0.5rem #000;
+        pointer-events: none;
+    }
+
+    dialog {
+        max-width: 95vw;
+        max-height: 95vh;
+        padding: 1rem;
+        border: 0;
+        color: inherit;
+    }
+
+    dialog::backdrop {
+        background: rgb(0 0 0 / 0.8);
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    /* The enlarged picture leaves room for the description and the button. */
+    figure > :is(img, video) {
+        display: block;
+        max-width: 100%;
+        max-height: 75vh;
+        margin-inline: auto;
+    }
+
+    /* The description wraps at the width of the picture and does not widen the dialog. */
+    figcaption {
+        contain: inline-size;
+        margin-block: 0.75rem;
+    }
+</style>

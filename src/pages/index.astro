@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import { sortBy } from "remeda";
 import "modern-normalize/modern-normalize.css";
 import "../styles/style.css";
+import Gallery from "../components/Gallery.astro";
 
 type Project = CollectionEntry<"projects">;
 
@@ -37,7 +38,10 @@ if (home === undefined) throw new Error("src/content/home.md was not found.");
 const { Content: Bio } = await render(home);
 
 // Projects are listed from the most recent last release to the oldest. Equal dates are listed by title.
-const releasedProjects = (await getCollection("projects")).filter(isReleased);
+const allProjects = await getCollection("projects");
+// A wrong PROJECTS_DIR would otherwise publish a page without projects.
+if (allProjects.length === 0) throw new Error("No project note was found in the folder set by PROJECTS_DIR.");
+const releasedProjects = allProjects.filter(isReleased);
 const projects = await Promise.all(
     sortBy(releasedProjects, [releaseTime, "desc"], title).map(withContent),
 );
@@ -89,6 +93,9 @@ const projects = await Promise.all(
                                     {linkText(_project.data.link)}
                                 </a>
                             </p>
+                        )}
+                        {_project.data.media.length > 0 && (
+                            <Gallery id={_project.id} media={_project.data.media} />
                         )}
                     </details>
                 ))}

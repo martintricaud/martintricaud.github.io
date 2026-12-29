@@ -68,6 +68,35 @@ details>:not(summary){
     margin-left: 2.5rem;
 }
 
+/* The links of a project are shown as a row of badges that wraps. */
+.links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin-block: 0.5rem;
+    list-style: none;
+}
+
+.links a{
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    color: inherit;
+    font-size: 0.875rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* Under the pointer or the keyboard focus, the colours of the badge are swapped. */
+.links a:hover, .links a:focus-visible{
+    color: #fff;
+    background-color: #222;
+    color: light-dark(#fff, #151515);
+    background-color: light-dark(#222, #ddd);
+}
+
 .listen { display: flex; gap: 16px; }
 .listen img { width: 24px; height: 24px; }
 /* The icons are black images, so their colour cannot be set directly. This filter turns black into blue (#0000ff). */

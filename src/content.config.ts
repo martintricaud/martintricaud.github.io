@@ -31,6 +31,13 @@ const medium = z.strictObject({
   description: z.string(),
 });
 
+// One address of a project, shown as a badge. `label` is the text of the badge.
+// When `label` is left out, the page shows the address without its scheme.
+const link = z.strictObject({
+  url: z.url(),
+  label: z.string().default(''),
+});
+
 // Folder of the project notes: the "projets" folder of the Obsidian vault. Its path is set in
 // .env as PROJECTS_DIR=/path/to/projets. Git ignores .env, so the path stays out of the public repo.
 const projectsDir = import.meta.env.PROJECTS_DIR;
@@ -53,7 +60,7 @@ const projects = defineCollection({
   schema: z.preprocess(withoutEmptyFields, z.strictObject({
     title: z.string().default(''),
     status: z.enum(['released', 'in progress', 'draft']).default('draft'),
-    link: z.union([z.literal(''), z.url()]).default(''),
+    links: z.array(link).default([]),
     'date-started': date.default(defaultDate),
     'end-date': date.default(defaultDate),
     'release-dates': z.array(date).default([]),

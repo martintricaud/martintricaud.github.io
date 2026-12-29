@@ -136,7 +136,9 @@ function largeSet(_url: string) {
         pointer-events: none;
     }
 
+    /* The minimum width keeps the description readable under a narrow or unloaded picture. */
     dialog {
+        min-width: min(30ch, 95vw);
         max-width: 95vw;
         max-height: 95vh;
         padding: 1rem;

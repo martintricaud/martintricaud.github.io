@@ -91,7 +91,7 @@ details>:not(summary){
     border: 1px solid currentColor;
     border-radius: 1rem;
     color: inherit;
-    font-size: 0.875rem;
+    font-size: 0.8em;
     text-decoration: none;
     overflow-wrap: anywhere;
 }

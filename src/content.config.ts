@@ -101,7 +101,6 @@ const projects = defineCollection({
     status: z.enum(['released', 'in progress', 'draft']).default('draft'),
     links: z.array(link).default([]),
     'date-started': date.default(defaultDate),
-    'end-date': date.default(defaultDate),
     'release-dates': z.array(date).default([]),
     media: z.array(medium).default([]),
   })),

@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { mediaRoot } from "../content.config";
+import { MediumKind, mediaRoot } from "../content.config";
 
 type Media = CollectionEntry<"projects">["data"]["media"];
+type Medium = Media[number];
 
 interface Props {
     // Prefix of the element ids. It must be unique on the page.
@@ -15,8 +16,6 @@ const { id, media } = Astro.props;
 // Widths in pixels of the enlarged image. The browser picks the smallest one that is sharp on the screen.
 const largeWidths = [800, 1600, 2400];
 
-const isVideo = (_url: string) => /\.(mov|mp4|m4v|webm)$/i.test(_url);
-
 // Cloudflare resizes a file when its address follows one of these two paths.
 // format=auto sends AVIF or WebP to the browsers that support it.
 function imageUrl(_url: string, _options: string) {
@@ -27,12 +26,14 @@ function videoUrl(_url: string, _options: string) {
 }
 
 // Square thumbnail, cropped at the centre. The thumbnail of a video is its first frame.
-function thumbnailUrl(_url: string, _size: number) {
+function thumbnailUrl(_medium: Medium, _size: number) {
     const crop = `width=${_size},height=${_size},fit=cover`;
-    return isVideo(_url) ? videoUrl(_url, `mode=frame,time=0s,${crop}`) : imageUrl(_url, crop);
+    return _medium.kind === MediumKind.Video
+        ? videoUrl(_medium.url, `mode=frame,time=0s,${crop}`)
+        : imageUrl(_medium.url, crop);
 }
-function thumbnailSet(_url: string) {
-    return `${thumbnailUrl(_url, 180)} 1x, ${thumbnailUrl(_url, 360)} 2x, ${thumbnailUrl(_url, 540)} 3x`;
+function thumbnailSet(_medium: Medium) {
+    return `${thumbnailUrl(_medium, 180)} 1x, ${thumbnailUrl(_medium, 360)} 2x, ${thumbnailUrl(_medium, 540)} 3x`;
 }
 function largeUrl(_url: string, _width: number) {
     return imageUrl(_url, `width=${_width},fit=scale-down`);
@@ -43,32 +44,32 @@ function largeSet(_url: string) {
 ---
 
 <ul class="gallery">
-    {media.map(({ url: _url, description: _description }, _index) => (
+    {media.map((_medium, _index) => (
         <li>
-            <button type="button" popovertarget={`${id}-media-${_index}`} class:list={{ video: isVideo(_url) }}>
+            <button type="button" popovertarget={`${id}-media-${_index}`} class:list={{ video: _medium.kind === MediumKind.Video }}>
                 <img
-                    src={thumbnailUrl(_url, 360)}
-                    srcset={thumbnailSet(_url)}
-                    alt={_description}
+                    src={thumbnailUrl(_medium, 360)}
+                    srcset={thumbnailSet(_medium)}
+                    alt={_medium.description}
                     width="180"
                     height="180"
                     loading="lazy"
                 />
             </button>
-            <dialog id={`${id}-media-${_index}`} popover aria-label={_description}>
+            <dialog id={`${id}-media-${_index}`} popover aria-label={_medium.description}>
                 <figure>
-                    {isVideo(_url) ? (
+                    {_medium.kind === MediumKind.Video ? (
                         <video
-                            src={videoUrl(_url, "mode=video,width=1280,fit=scale-down")}
+                            src={videoUrl(_medium.url, "mode=video,width=1280,fit=scale-down")}
                             controls
                             playsinline
                             preload="none"
-                            data-poster={videoUrl(_url, "mode=frame,time=0s,width=1280,fit=scale-down")}
+                            data-poster={videoUrl(_medium.url, "mode=frame,time=0s,width=1280,fit=scale-down")}
                         />
                     ) : (
-                        <img src={largeUrl(_url, 1600)} srcset={largeSet(_url)} sizes="90vw" alt="" loading="lazy" />
+                        <img src={largeUrl(_medium.url, 1600)} srcset={largeSet(_medium.url)} sizes="90vw" alt="" loading="lazy" />
                     )}
-                    <figcaption>{_description}</figcaption>
+                    <figcaption>{_medium.description}</figcaption>
                 </figure>
                 <button type="button" popovertarget={`${id}-media-${_index}`} popovertargetaction="hide">Close</button>
             </dialog>

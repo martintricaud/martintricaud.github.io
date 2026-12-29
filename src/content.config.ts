@@ -25,11 +25,50 @@ function mediaUrl(_path: string) {
   return new URL(_path, mediaRoot).href;
 }
 
+// Kind of a medium. The gallery shows pictures and videos with different markup.
+export enum MediumKind {
+  Picture = 'picture',
+  Video = 'video',
+}
+
+// A file with one of these extensions is a video. Any other file is a picture.
+const videoExtension = /\.(mov|mp4|m4v|webm)$/i;
+
+// Cloudflare answers this address with the width and height of the picture, in pixels,
+// instead of the picture itself.
+function dimensionsUrl(_url: string) {
+  return `${mediaRoot}cdn-cgi/image/format=json/${_url}`;
+}
+
+const dimensions = z.object({ width: z.number(), height: z.number() });
+
+async function fetchDimensions(_address: string) {
+  const response = await fetch(_address, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
+  return dimensions.parse(await response.json());
+}
+
 // One image or video of a project: its path in the bucket, and a sentence that describes it.
-const medium = z.strictObject({
-  url: z.string().min(1).transform(mediaUrl),
-  description: z.string(),
-});
+// A picture also gets its width and height, so that the page can reserve its size before it loads.
+// Astro stores the result between builds, so the dimensions are fetched again only when the note
+// changes. A failed lookup fails the build, because a picture stored without dimensions would
+// stay without them until its note changes.
+const medium = z
+  .strictObject({
+    url: z.string().min(1).transform(mediaUrl),
+    description: z.string(),
+  })
+  .transform(async (_medium, _context) => {
+    if (videoExtension.test(_medium.url)) return { kind: MediumKind.Video as const, ..._medium };
+    const address = dimensionsUrl(_medium.url);
+    try {
+      return { kind: MediumKind.Picture as const, ..._medium, ...(await fetchDimensions(address)) };
+    } catch (_error) {
+      const cause = _error instanceof Error ? _error.message : String(_error);
+      _context.addIssue({ code: 'custom', message: `Cannot read the dimensions at ${address}: ${cause}` });
+      return z.NEVER;
+    }
+  });
 
 // One address of a project, shown as a badge. `label` is the text of the badge.
 // When `label` is left out, the page shows the address without its scheme.

@@ -7,23 +7,36 @@
     background-color: #fff;
     color: light-dark(#222, #ddd);
     background-color: light-dark(#fff, #151515);
+    /* Longest line of prose that stays comfortable to read: about 70 to 75 characters. */
+    --measure: 65ch;
 }
 
-/* The text column is centred and at most 65ch wide, padding included: about 70 to 75 characters per line. */
+/* The page is centred and at most 60rem wide. This width is for content that is not prose, such as the gallery. */
 body{
-    max-width: 65ch;
+    max-width: 60rem;
     margin-inline: auto;
     padding: 1rem;
     line-height: 1.5;
+}
+
+/* The bio, the rule under it and each project title row are limited to the prose width. */
+nav, hr, summary{
+    max-inline-size: var(--measure);
+}
+
+hr{
+    margin-inline: 0;
 }
 
 ul>details{
     line-height: 1.4em;
 }
 
+/* The list is a container, so that the title rows can change layout according to its width. */
 #project-list{
     padding-left: 0;
     margin-left: 0;
+    container-type: inline-size;
 }
 
 details{margin-top:0.5rem}
@@ -49,18 +62,27 @@ details[open]>summary{
     padding-bottom: 0.5rem;
 }
 
-/* The title is at the start of the line and the links are at the end.
-   When both do not fit on one line, the links move as a whole to the line below the title. */
+/* In a narrow list, the links of every project are under its title. */
 summary{
     padding: 0 0.5rem;
 
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr;
     align-items: baseline;
     gap: 0.25rem 1rem;
     cursor:pointer;
 
+}
+
+/* In a list at least 30rem wide, every title row has two columns: the title, then the links.
+   A long title wraps inside its column. */
+@container (min-width: 30rem){
+    summary{
+        grid-template-columns: 1fr auto;
+    }
+    .links{
+        justify-content: flex-end;
+    }
 }
 
 summary~p{
@@ -73,8 +95,12 @@ details>:not(summary){
     margin-left: 2.5rem;
 }
 
-/* The links of a project are shown as a row of badges.
-   The row wraps only when it is alone on its line and still wider than that line. */
+/* The description ends where the title row ends. The gallery is not prose and keeps the page width. */
+details>:not(summary, .gallery){
+    max-inline-size: calc(var(--measure) - 2.5rem);
+}
+
+/* The links of a project are shown as a row of badges, which wraps when it is wider than its column. */
 .links{
     display: flex;
     flex-wrap: wrap;

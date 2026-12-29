@@ -6,6 +6,9 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
+# The upload comes first: the build asks the bucket for the size of each picture, and fails on a missing one.
+sh scripts/sync-media.sh
+
 # The build reads the project notes through PROJECTS_DIR in .env, so it must run here, not on GitHub.
 pnpm build
 

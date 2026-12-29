@@ -67,7 +67,16 @@ function largeSet(_url: string) {
                             data-poster={videoUrl(_medium.url, "mode=frame,time=0s,width=1280,fit=scale-down")}
                         />
                     ) : (
-                        <img src={largeUrl(_medium.url, 1600)} srcset={largeSet(_medium.url)} sizes="90vw" alt="" loading="lazy" />
+                        <img
+                            src={largeUrl(_medium.url, 1600)}
+                            srcset={largeSet(_medium.url)}
+                            sizes="90vw"
+                            alt=""
+                            width={_medium.width}
+                            height={_medium.height}
+                            style={`--width: ${_medium.width}; --height: ${_medium.height}`}
+                            loading="lazy"
+                        />
                     )}
                     <figcaption>{_medium.description}</figcaption>
                 </figure>
@@ -161,6 +170,13 @@ function largeSet(_url: string) {
         max-width: 100%;
         max-height: 75vh;
         margin-inline: auto;
+    }
+
+    /* The width is computed from the size of the file, which the browser does not know before the file loads.
+       The three terms are the original width, the width of the dialog without its padding, and the width at a height of 75vh. */
+    figure > img {
+        width: min(var(--width) * 1px, 95vw - 2rem, 75vh * var(--width) / var(--height));
+        height: auto;
     }
 
     /* The description wraps at the width of the picture and does not widen the dialog. */

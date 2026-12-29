@@ -49,11 +49,16 @@ details[open]>summary{
     padding-bottom: 0.5rem;
 }
 
+/* The title is at the start of the line and the links are at the end.
+   When both do not fit on one line, the links move as a whole to the line below the title. */
 summary{
     padding: 0 0.5rem;
 
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
     cursor:pointer;
 
 }
@@ -68,14 +73,16 @@ details>:not(summary){
     margin-left: 2.5rem;
 }
 
-/* The links of a project are shown as a row of badges that wraps. */
+/* The links of a project are shown as a row of badges.
+   The row wraps only when it is alone on its line and still wider than that line. */
 .links{
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     padding: 0;
-    margin-block: 0.5rem;
+    margin: 0;
     list-style: none;
+    font-weight: normal;
 }
 
 .links a{

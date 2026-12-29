@@ -87,16 +87,16 @@ const projects = await Promise.all(
                 {projects.map(({ entry: _project, Content }) => (
                     <details>
                         <summary>
-                            {titleWithYear(_project.data)}
+                            <span>{titleWithYear(_project.data)}</span>
+                            {_project.data.links.length > 0 && (
+                                <ul class="links">
+                                    {_project.data.links.map((_link) => (
+                                        <li><a href={_link.url}>{linkText(_link)}</a></li>
+                                    ))}
+                                </ul>
+                            )}
                         </summary>
                         <Content />
-                        {_project.data.links.length > 0 && (
-                            <ul class="links">
-                                {_project.data.links.map((_link) => (
-                                    <li><a href={_link.url}>{linkText(_link)}</a></li>
-                                ))}
-                            </ul>
-                        )}
                         {_project.data.media.length > 0 && (
                             <Gallery id={_project.id} media={_project.data.media} />
                         )}
